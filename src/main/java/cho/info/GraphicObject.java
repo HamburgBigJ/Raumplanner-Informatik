@@ -35,6 +35,10 @@ public abstract class GraphicObject {
 
     public final Shape getShape() {
         Shape shape = createShape();
+        return transform(shape);
+    }
+
+    protected Shape transform(Shape shape) {
         Rectangle2D bounds = shape.getBounds2D();
         AffineTransform transform = new AffineTransform();
         transform.translate(xPos, yPos);
