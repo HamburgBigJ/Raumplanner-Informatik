@@ -26,8 +26,8 @@ public class Windowtest {
 
     @Test
     public void testGrapicsObjectDraw() {
-         window.append("piano1", Piano.class);
-         assertTrue(window.getGraphicObject().get("piano1") instanceof Piano);
+        window.append("piano1", Piano.class);
+        assertInstanceOf(Piano.class, window.getGraphicObject().get("piano1"));
      }
 
 }

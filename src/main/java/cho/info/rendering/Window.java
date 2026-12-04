@@ -47,6 +47,10 @@ public class Window {
     public void append(String key, Class<? extends GraphicObject> clzz) {
         try {
             graphicObject.put(key, clzz.getDeclaredConstructor().newInstance());
+            // Placee the key inside
+            GraphicObject replace = graphicObject.get(key);
+            replace.setKey(key);
+            graphicObject.replace(key, replace);
         } catch (RuntimeException e) {
             throw new RuntimeException(e);
         } catch (InvocationTargetException e) {
@@ -64,6 +68,10 @@ public class Window {
         graphicObject.remove(key);
     }
 
+    public GraphicObject getObjectInstance(String key) {
+        return graphicObject.get(key);
+    }
+
     public void draw() {
         BackTypeToObj.getObject(bType).setWindow(this);
         BackTypeToObj.getObject(bType).draw();
@@ -74,7 +82,7 @@ public class Window {
 
     }
 
-    public void reDraw() {
+    public void reDrawOBJ() {
         BackTypeToObj.getObject(bType).setWindow(this);
         BackTypeToObj.getObject(bType).reDraw();
         graphicObject.forEach((key, graphicObject) -> {
@@ -96,9 +104,12 @@ public class Window {
         redraw();
     }
 
-    public void canvasRemove(Object owner) {
-        shapes.remove(owner);
-        redraw();
+    public void canvasRemove(String key) {
+        Object obj = graphicObject.get(key);
+        if (obj != null) {
+            shapes.remove(obj);
+            redraw();
+        }
     }
 
     public void setDrawingColor(Color color) {

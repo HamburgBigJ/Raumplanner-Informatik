@@ -1,5 +1,6 @@
 package cho.info;
 
+import cho.info.furniture.Furniture;
 import cho.info.rendering.Window;
 import lombok.Data;
 
@@ -18,6 +19,7 @@ public abstract class GraphicObject {
     private int width;
     private int rotation;
     private boolean isVisible = true;
+    private String key;
 
     //public static GraphicObject INSTANCE;
 
@@ -52,7 +54,7 @@ public abstract class GraphicObject {
     public void erase() {
         if (isVisible) {
             if (window == null) throw new NullPointerException();
-            window.canvasRemove(this);
+            window.canvasRemove(key);
         }
     }
 
@@ -74,6 +76,11 @@ public abstract class GraphicObject {
     public void setPos(int xPos, int yPos) {
         setXPos(xPos);
         setYPos(yPos);
+    }
+
+
+    public Furniture convertSelfToFurniture() {
+        return (Furniture) this;
     }
 
 }

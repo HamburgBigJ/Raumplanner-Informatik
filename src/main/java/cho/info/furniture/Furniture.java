@@ -55,6 +55,8 @@ public abstract class Furniture extends GraphicObject {
         draw();
     }
 
+    /// BREAK-
+
     public void snapRotationUsingLoop() {
         for (int direction = 0; direction < 5; direction++) {
             if (getRotation() < direction * 90 + 45) {
@@ -84,6 +86,13 @@ public abstract class Furniture extends GraphicObject {
     }
 
     public void moveHorizontally(int distance) {
+        // TODO fix this mess
+        /*if ((getShape().getBounds2D().getX() + getXPos()) >= getWindow().getWindowWidth()) {
+            distance = 0;
+        }
+        if ((getShape().getBounds2D().getX() - getXPos()) <= getWindow().getWindowWidth()) {
+            distance = 0;
+        }*/
         setPos(getXPos() + distance, getYPos());
     }
 
