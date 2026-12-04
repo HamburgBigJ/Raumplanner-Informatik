@@ -27,7 +27,7 @@ public class Window {
     private final BufferedImage canvasImage;
     private final Graphics2D graphics;
     private BackgroundType bType;
-    private final Map<Object, ColoredShape> shapes = new LinkedHashMap<>();
+    private final Map<String, ColoredShape> shapes = new LinkedHashMap<>();
     @Getter
     private Map<String, GraphicObject> graphicObject = new HashMap<>();
 
@@ -96,20 +96,16 @@ public class Window {
     }
 
 
-    public void canvasDraw(Object owner, Color color, Shape shape) {
+    public void canvasDraw(String key, Color color, Shape shape) {
         // Redrawn objects move to the front of the drawing order.
 
-        shapes.remove(owner);
-        shapes.put(owner, new ColoredShape(shape, color));
+        shapes.remove(key);
+        shapes.put(key, new ColoredShape(shape, color));
         redraw();
     }
 
     public void canvasRemove(String key) {
-        Object obj = graphicObject.get(key);
-        if (obj != null) {
-            shapes.remove(obj);
-            redraw();
-        }
+        shapes.remove(key);
     }
 
     public void setDrawingColor(Color color) {

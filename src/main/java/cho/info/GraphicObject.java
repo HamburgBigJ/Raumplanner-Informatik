@@ -46,7 +46,7 @@ public abstract class GraphicObject {
         if (isVisible) {
             if (window == null) throw new NullPointerException();
             Window canvas = window;
-            canvas.canvasDraw(this, color, getShape());
+            canvas.canvasDraw(key, color, getShape());
             canvas.pause(10);
         }
     }
