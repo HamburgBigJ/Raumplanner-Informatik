@@ -37,6 +37,6 @@ public class FurnitureGroup extends Furniture {
     @Override
     protected Shape transform(Shape shape) {
         // Todo relativ zu den kordinaten der furiture group xpos from this + xpos furtiture oder hatl auch y
-
+        return null;
     }
 }
