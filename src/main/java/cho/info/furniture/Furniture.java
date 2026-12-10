@@ -13,14 +13,14 @@ import java.awt.geom.Rectangle2D;
 @EqualsAndHashCode(callSuper = true)
 @Data
 public abstract class Furniture extends GraphicObject {
-    private Color color;
     private boolean visible;
     private int width;
     private int depth;
+    private double scale;
 
     protected Furniture(int xPosition, int yPosition, Color color, int width, int depth) {
         super(xPosition, yPosition);
-        this.color = color;
+        setColor(color);
         this.width = width;
         this.depth = depth;
     }
@@ -106,7 +106,7 @@ public abstract class Furniture extends GraphicObject {
 
     public void changeColor(Color color) {
         erase();
-        this.color = color;
+        setColor(color);
         draw();
     }
 

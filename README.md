@@ -1,5 +1,7 @@
 # Room Planner
 
+Klassengraphen: [gesamtes Projekt](docs/klassengraph.md) · [Mixins und Farbkorrektur](docs/mixin-klassengraph.md).
+
 A Java Swing application that draws top-down furniture outlines on a shared canvas.
 
 This repository contains the room planner and the `Raumplanner-Mod` Gradle subproject.

@@ -26,6 +26,23 @@ dependencies {
 
 val modJar = tasks.named<Jar>("jar")
 
+val plannerTestSources = rootProject.extensions.getByType<SourceSetContainer>()["test"]
+val testWithMod = tasks.register<JavaExec>("testWithMod") {
+    description = "Runs the planner regression tests with the real UniversalMixin agent."
+    group = "verification"
+    dependsOn(modJar, rootProject.tasks.named("testClasses"))
+    classpath = plannerTestSources.runtimeClasspath
+    mainClass = "FurnitureColorTest"
+    systemProperty("roomplanner.test.mod", "true")
+    doFirst {
+        jvmArgs("-javaagent:${agentJar.asFile.absolutePath}=${modJar.get().archiveFile.get().asFile.absolutePath}")
+    }
+}
+
+tasks.named("check") {
+    dependsOn(testWithMod)
+}
+
 tasks.register<Exec>("run") {
     group = "application"
     description = "Starts the room planner with the external UniversalMixin mod."

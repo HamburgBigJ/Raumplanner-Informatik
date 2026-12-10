@@ -6,7 +6,6 @@ import cho.info.backrounds.types.RasterBack;
 
 public class BackTypeToObj {
     public static GraphicObject getObject(BackgroundType bType) {
-        // TODO: Support mutlible instances of this shit
         switch (bType) {
             case KREUZE -> {
                 return KreuzeBack.getInstance();
